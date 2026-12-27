@@ -1,0 +1,13 @@
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    // В разработке запросы /api уходят на FastAPI, поэтому CORS не нужен.
+    proxy: { '/api': 'http://127.0.0.1:8000' },
+  },
+  // Recharts занимает большую часть сборки; для дашборда это ожидаемо.
+  build: { chunkSizeWarningLimit: 800 },
+  test: { environment: 'jsdom' },
+})

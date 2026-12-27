@@ -1,0 +1,7 @@
+fastapi==0.169.0
+uvicorn==0.55.0
+SQLAlchemy==2.1.10
+
+# тесты
+pytest==9.1.1
+httpx==0.29.0
